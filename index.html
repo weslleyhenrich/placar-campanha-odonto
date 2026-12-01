@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placar Campanha Agnus Odonto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#15203F;--gold:#F3B157;--bg:#F5F6F9;--panel:#fff;--fg:#15203F;--mut:#5d6580;--line:#dfe2ea;--ok:#1d7a4d;--disp:"Josefin Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1427;--panel:#16203b;--fg:#eef0f6;--mut:#a3abc4;--line:#2a3558;--ok:#4cc38a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.hero{background:var(--navy);color:#fff;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:700 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0}
+h1{font:700 clamp(1.6rem,4vw,2.4rem)/1.05 var(--disp);margin:0}
+.lede{margin:0;color:rgba(255,255,255,.85);max-width:62ch}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:end}
+.big{font:700 clamp(2.6rem,8vw,4rem)/.9 var(--disp);color:var(--gold)}
+.big small{font-size:.38em;color:#fff;opacity:.75;margin-left:.25em}
+.track{height:14px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden}
+.fill{height:100%;background:var(--gold);width:0;transition:width .6s}
+.note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px}
+.kpi span{display:block;font-size:12px;color:rgba(255,255,255,.72)}
+.kpi b{font:700 1.7rem var(--disp)}
+.kpi i{font-size:12px;font-style:normal;color:rgba(255,255,255,.6)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font:700 1.15rem var(--disp);margin:0}
+.help{margin:0;color:var(--mut);font-size:13px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mut);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}
+.pos{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-size:12px;font-weight:700;margin-right:8px;border:1px solid var(--line)}
+.pos.p1{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:4px}
+.chip.on{background:rgba(243,177,87,.2);border-color:var(--gold);color:var(--fg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.plan b{font:700 1.05rem var(--disp)}.plan strong{font:700 1.6rem var(--disp)}
+.plan small{color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+textarea{font:12px ui-monospace,monospace;min-height:84px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:7px;padding:10px 16px;background:var(--navy);color:#fff;cursor:pointer}
+button.gold{background:var(--gold);color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.empty{color:var(--mut);white-space:normal;text-align:left}
+details summary{cursor:pointer;font:700 1.15rem var(--disp)}
+details ul{padding-left:1.2em;max-width:75ch}
+footer{color:var(--mut);font-size:12px;text-align:center}
+@media(max-width:480px){form{grid-template-columns:1fr}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="eyebrow">Campanha Agnus Odonto · SulAmérica</p>
+  <h1>Placar da campanha</h1>
+  <p class="lede" id="resumo">Carregando…</p>
+  <div class="meter">
+    <div class="big"><span id="vidas">—</span><small>de 30 vidas</small></div>
+    <div><div class="track" role="img" id="trk" aria-label="Progresso da meta"><div class="fill" id="fill"></div></div>
+    <div class="note"><span>Meta coletiva: vidas implantadas e pagas</span><span id="prazo"></span></div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Contratos validados</span><b id="k1">—</b><i>Implantados e pagos</i></div>
+    <div class="kpi"><span>Em andamento</span><b id="k2">—</b><i>Vidas ainda não pagas</i></div>
+    <div class="kpi"><span>Bexigas a estourar</span><b id="k3">—</b><i>Uma por contrato validado</i></div>
+    <div class="kpi"><span>Pontos Smart Leader</span><b id="k4">—</b><i>Pagos até 04/12/2026</i></div>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Ranking dos colaboradores</h2>
+  <p class="help">Ordenado por vidas implantadas e pagas. Desafio individual: 3 vidas para a premiação coletiva e 5 vidas para a experiência extra.</p>
+  <div class="wrap"><table><thead><tr><th>Colaborador</th><th>Vidas pagas</th><th>Contratos</th><th>Em andamento</th><th>Pontos SL</th><th>Desafios</th></tr></thead><tbody id="rank"></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Contratos por plano</h2>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="card">
+  <h2>Vendas lançadas</h2>
+  <div class="wrap"><table><thead><tr><th>Data</th><th>Colaborador</th><th>Cliente</th><th>Plano</th><th>Vidas</th><th>Situação</th><th>Pago em</th></tr></thead><tbody id="vendas"></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Preparar lançamento de venda</h2>
+  <p class="help">Preencha, copie a linha gerada e peça para quem edita o arquivo <b>data.json</b> do GitHub colar dentro de "vendas". Depois do commit o placar atualiza em poucos minutos para todos.</p>
+  <form id="f">
+    <div class="full"><label for="fc">Colaborador (primeira abordagem)</label><select id="fc"></select></div>
+    <div class="full"><label for="fcl">Cliente (opcional)</label><input id="fcl" maxlength="80"></div>
+    <div><label for="fp">Plano</label><select id="fp"><option>Mais</option><option>Mais Doc</option><option>Mais Clarear</option><option>Mais Orto</option></select></div>
+    <div><label for="fv">Vidas</label><input id="fv" type="number" min="1" max="20" value="1"></div>
+    <div><label for="fd">Data da venda</label><input id="fd" type="date" min="2026-11-17" max="2026-12-16"></div>
+    <div><label for="fs">Situação</label><select id="fs"><option value="andamento">Proposta em andamento</option><option value="valida">Implantado e pago</option><option value="cancelada">Recusada ou cancelada</option></select></div>
+    <div class="full" id="pg" hidden><label for="fpg">Data do pagamento</label><input id="fpg" type="date"></div>
+    <div class="full"><button class="gold" type="submit">Gerar linha</button></div>
+    <div class="full"><textarea id="out" readonly placeholder="A linha aparece aqui."></textarea></div>
+    <div class="full"><button type="button" id="cp">Copiar</button> <span class="help" id="cpm"></span></div>
+  </form>
+</section>
+
+<details class="card">
+  <summary>Regras que o placar segue</summary>
+  <ul>
+    <li>Período: vendas de 17/11/2026 a 16/12/2026. A venda é de quem fez a primeira abordagem comercial.</li>
+    <li>Meta coletiva de 30 vidas, só implantadas e pagas. Cada colaborador precisa de 3 vidas pagas para participar da premiação coletiva.</li>
+    <li>Desafio 5 vidas: experiência extra para quem chegar a 5 vidas implantadas e pagas.</li>
+    <li>Bexigas: uma por contrato validado, da categoria do plano vendido (mínimo: Mais R$ 35, Mais Doc R$ 40, Mais Clarear R$ 90, Mais Orto R$ 100).</li>
+    <li>Smart Leader: Mais e Mais Doc 2 pontos, Mais Clarear 4, Mais Orto 6, por contrato pago até 04/12/2026.</li>
+    <li>Propostas recusadas ou canceladas não contam.</li>
+  </ul>
+</details>
+<footer id="foot"></footer>
+</main>
+<script>
+const META=30,PT={'Mais':2,'Mais Doc':2,'Mais Clarear':4,'Mais Orto':6},PLANOS=Object.keys(PT);
+const SIT={andamento:'Em andamento',valida:'Implantado e pago',cancelada:'Cancelada'};
+const $=id=>document.getElementById(id);
+const fd=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.slice(8,10)+'/'+s.slice(5,7):'—';
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function el(t,txt,c){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+function row(...tds){const tr=document.createElement('tr');tds.forEach(t=>tr.append(t));return tr}
+function td(t,c){return el('td',t,c)}
+function render(D){
+  const C=D.colaboradores||[],V=D.vendas||[];
+  const val=V.filter(v=>v.situacao==='valida'),and=V.filter(v=>v.situacao==='andamento');
+  const sum=a=>a.reduce((s,v)=>s+(+v.vidas||0),0);
+  const sl=a=>a.filter(v=>v.pagoEm&&v.pagoEm<='2026-12-04').reduce((s,v)=>s+(PT[v.plano]||0),0);
+  const vidas=sum(val);
+  $('vidas').textContent=vidas;$('k1').textContent=val.length;$('k2').textContent=sum(and);$('k3').textContent=val.length;$('k4').textContent=sl(val);
+  $('fill').style.width=Math.min(100,vidas/META*100)+'%';
+  $('trk').setAttribute('aria-label',vidas+' de '+META+' vidas pagas');
+  const h=hoje(),dias=Math.round((Date.UTC(2026,11,16)-Date.UTC(+h.slice(0,4),+h.slice(5,7)-1,+h.slice(8,10)))/864e5);
+  $('prazo').textContent=h<'2026-11-17'?'Começa em 17/11':dias>1?'Faltam '+dias+' dias (até 16/12)':dias===1?'Último dia amanhã':dias===0?'Hoje é o último dia':'Campanha encerrada';
+  const rk=C.map(c=>{const m=V.filter(v=>v.colaboradorId===c.id),p=m.filter(v=>v.situacao==='valida');
+    return{nome:c.nome,vidas:sum(p),ct:p.length,and:sum(m.filter(v=>v.situacao==='andamento')),sl:sl(p)}})
+    .sort((a,b)=>b.vidas-a.vidas||b.ct-a.ct||b.and-a.and||a.nome.localeCompare(b.nome,'pt-BR'));
+  const lider=rk.find(r=>r.vidas>0),falta=Math.max(0,META-vidas);
+  $('resumo').textContent=!V.length?'Nenhuma venda lançada ainda. São '+META+' vidas para a meta coletiva.':
+    (falta?'Faltam '+falta+' vidas pagas para a meta de '+META:'Meta coletiva de '+META+' vidas batida')+(sum(and)?', com '+sum(and)+' em andamento.':'.')+(lider?' '+lider.nome+' lidera com '+lider.vidas+' '+(lider.vidas===1?'vida':'vidas')+'.':'');
+  $('rank').replaceChildren(...rk.map((r,i)=>{
+    const n=td('','l'),p=el('span',i+1,'pos'+(i===0&&r.vidas>0?' p1':''));n.append(p,document.createTextNode(r.nome));
+    const d=td('');d.append(el('span',r.vidas>=3?'3 vidas ✓':'3 vidas: '+r.vidas+'/3','chip'+(r.vidas>=3?' on':'')),el('span',r.vidas>=5?'5 vidas ✓':'5 vidas: '+r.vidas+'/5','chip'+(r.vidas>=5?' on':'')));
+    return row(n,td(r.vidas),td(r.ct),td(r.and),td(r.sl),d)}));
+  const pl=PLANOS.map(p=>{const v=val.filter(x=>x.plano===p);return{p,ct:v.length,vi:sum(v)}}),mx=Math.max(1,...pl.map(x=>x.vi));
+  $('plans').replaceChildren(...pl.map(x=>{const d=el('div',null,'plan'),b=document.createElement('div');b.className='bar';const i=document.createElement('i');i.style.width=x.vi/mx*100+'%';b.append(i);
+    d.append(el('b',x.p),el('strong',x.ct+(x.ct===1?' contrato':' contratos')),el('small',x.vi+(x.vi===1?' vida':' vidas')+' · '+PT[x.p]+' pts SL por contrato'),b);return d}));
+  const nm=new Map(C.map(c=>[c.id,c.nome]));
+  const vs=V.slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  $('vendas').replaceChildren(...(vs.length?vs.map(v=>row(td(fd(v.data)),td(nm.get(v.colaboradorId)||'(removido)','l'),td(v.cliente||'—','l'),td(v.plano),td(v.vidas),td(SIT[v.situacao]||v.situacao),td(fd(v.pagoEm)))):
+    [(()=>{const t=td('Nenhuma venda lançada ainda.','empty');t.colSpan=7;return row(t)})()]));
+  $('fc').replaceChildren(new Option('Escolha…',''),...C.map(c=>new Option(c.nome,c.id)));
+  $('foot').textContent='Dados de data.json, atualizados em '+fd(D.atualizadoEm)+'/'+(D.atualizadoEm||'').slice(0,4);
+}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(render).catch(()=>{$('resumo').textContent='Não foi possível carregar data.json.'});
+const f0=hoje();$('fd').value=f0<'2026-11-17'?'2026-11-17':f0>'2026-12-16'?'2026-12-16':f0;
+$('fs').onchange=()=>{$('pg').hidden=$('fs').value!=='valida';if(!$('fpg').value)$('fpg').value=hoje()};
+$('f').onsubmit=e=>{e.preventDefault();const c=$('fc').value,v=+$('fv').value;
+  if(!c){$('out').value='Escolha o colaborador.';return}
+  if(!(v>=1&&v<=20)||!$('fd').value||!$('fd').validity.valid){$('out').value='Confira vidas (1 a 20) e a data da venda (17/11 a 16/12/2026).';return}
+  const o={id:'v'+Date.now(),colaboradorId:c,cliente:$('fcl').value.trim(),plano:$('fp').value,vidas:v,data:$('fd').value,situacao:$('fs').value};
+  if(o.situacao==='valida')o.pagoEm=$('fpg').value||hoje();
+  $('out').value=JSON.stringify(o)+','};
+$('cp').onclick=()=>{const t=$('out');t.select();navigator.clipboard?.writeText(t.value).then(()=>$('cpm').textContent='Copiado.',()=>$('cpm').textContent='Selecione e copie manualmente.')};
+</script>
+</body>
+</html>
