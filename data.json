@@ -45,6 +45,11 @@
       "id": "weslley-santos",
       "nome": "Weslley Santos",
       "carteira": false
+    },
+    {
+      "id": "deborah-alves",
+      "nome": "Deborah Alves",
+      "carteira": false
     }
   ],
   "vendas": [
