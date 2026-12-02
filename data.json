@@ -70,7 +70,8 @@
       "plano": "Mais Orto",
       "vidas": 1,
       "data": "2026-11-30",
-      "situacao": "andamento"
+      "situacao": "valida",
+      "pagoEm": "2026-12-02"
     },
     {
       "id": "v20261201-weslley-1",
