@@ -1,15 +1,62 @@
 {
-  "atualizadoEm": "2026-12-01",
+  "atualizadoEm": "2026-12-02",
   "colaboradores": [
-    {"id": "jefferson-oliveira", "nome": "Jefferson Oliveira", "carteira": false},
-    {"id": "joana-silva", "nome": "Joana Silva", "carteira": false},
-    {"id": "jonatas-souza", "nome": "Jonatas Souza", "carteira": false},
-    {"id": "junior-novais", "nome": "Junior Novais", "carteira": false},
-    {"id": "luan-ferreira", "nome": "Luan Ferreira", "carteira": false},
-    {"id": "suzan-gabrielly", "nome": "Suzan Gabrielly", "carteira": false},
-    {"id": "tainara-de-sa", "nome": "Tainara de Sá", "carteira": false},
-    {"id": "tthaynah-silva", "nome": "Tthaynáh Silva", "carteira": false},
-    {"id": "weslley-santos", "nome": "Weslley Santos", "carteira": false}
+    {
+      "id": "jefferson-oliveira",
+      "nome": "Jefferson Oliveira",
+      "carteira": false
+    },
+    {
+      "id": "joana-silva",
+      "nome": "Joana Silva",
+      "carteira": false
+    },
+    {
+      "id": "jonatas-souza",
+      "nome": "Jonatas Souza",
+      "carteira": false
+    },
+    {
+      "id": "junior-novais",
+      "nome": "Junior Novais",
+      "carteira": false
+    },
+    {
+      "id": "luan-ferreira",
+      "nome": "Luan Ferreira",
+      "carteira": false
+    },
+    {
+      "id": "suzan-gabrielly",
+      "nome": "Suzan Gabrielly",
+      "carteira": false
+    },
+    {
+      "id": "tainara-de-sa",
+      "nome": "Tainara de Sá",
+      "carteira": false
+    },
+    {
+      "id": "tthaynah-silva",
+      "nome": "Tthaynáh Silva",
+      "carteira": false
+    },
+    {
+      "id": "weslley-santos",
+      "nome": "Weslley Santos",
+      "carteira": false
+    }
   ],
-  "vendas": []
+  "vendas": [
+    {
+      "id": "v20261130-jonatas-1",
+      "colaboradorId": "jonatas-souza",
+      "cliente": "",
+      "plano": "Mais",
+      "vidas": 1,
+      "data": "2026-11-30",
+      "situacao": "valida",
+      "pagoEm": "2026-12-01"
+    }
+  ]
 }
