@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-02",
+  "atualizadoEm": "2026-12-03",
   "colaboradores": [
     {
       "id": "jefferson-oliveira",
@@ -82,6 +82,15 @@
       "data": "2026-12-01",
       "situacao": "valida",
       "pagoEm": "2026-12-01"
+    },
+    {
+      "id": "v20261203-deborah-1",
+      "colaboradorId": "deborah-alves",
+      "cliente": "",
+      "plano": "Mais Doc",
+      "vidas": 2,
+      "data": "2026-12-03",
+      "situacao": "andamento"
     }
   ]
 }
