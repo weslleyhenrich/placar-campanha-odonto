@@ -90,7 +90,8 @@
       "plano": "Mais Doc",
       "vidas": 2,
       "data": "2026-12-03",
-      "situacao": "andamento"
+      "situacao": "valida",
+      "pagoEm": "2026-12-03"
     }
   ]
 }
