@@ -76,14 +76,13 @@ footer{color:var(--mut);font-size:12px;text-align:center}
     <div class="kpi"><span>Contratos validados</span><b id="k1">—</b><i>Implantados e pagos</i></div>
     <div class="kpi"><span>Em andamento</span><b id="k2">—</b><i>Vidas ainda não pagas</i></div>
     <div class="kpi"><span>Bexigas a estourar</span><b id="k3">—</b><i>Uma por contrato validado</i></div>
-    <div class="kpi"><span>Pontos Smart Leader</span><b id="k4">—</b><i>Pagos até 04/12/2026</i></div>
   </div>
 </header>
 
 <section class="card">
   <h2>Ranking dos colaboradores</h2>
   <p class="help">Ordenado por vidas implantadas e pagas. Desafio individual: 3 vidas para a premiação coletiva e 5 vidas para a experiência extra.</p>
-  <div class="wrap"><table><thead><tr><th>Colaborador</th><th>Vidas pagas</th><th>Contratos</th><th>Em andamento</th><th>Pontos SL</th><th>Desafios</th></tr></thead><tbody id="rank"></tbody></table></div>
+  <div class="wrap"><table><thead><tr><th>Colaborador</th><th>Vidas pagas</th><th>Contratos</th><th>Em andamento</th><th>Desafios</th></tr></thead><tbody id="rank"></tbody></table></div>
 </section>
 
 <section class="card">
@@ -120,8 +119,7 @@ footer{color:var(--mut);font-size:12px;text-align:center}
     <li>Meta coletiva de 30 vidas, só implantadas e pagas. Cada colaborador precisa de 3 vidas pagas para participar da premiação coletiva.</li>
     <li>Desafio 5 vidas: experiência extra para quem chegar a 5 vidas implantadas e pagas.</li>
     <li>Bexigas: uma por contrato validado, da categoria do plano vendido (mínimo: Mais R$ 35, Mais Doc R$ 40, Mais Clarear R$ 90, Mais Orto R$ 100).</li>
-    <li>Smart Leader: Mais e Mais Doc 2 pontos, Mais Clarear 4, Mais Orto 6, por contrato pago até 04/12/2026.</li>
-    <li>Propostas recusadas ou canceladas não contam.</li>
+        <li>Propostas recusadas ou canceladas não contam.</li>
   </ul>
 </details>
 <footer id="foot"></footer>
@@ -139,15 +137,14 @@ function render(D){
   const C=D.colaboradores||[],V=D.vendas||[];
   const val=V.filter(v=>v.situacao==='valida'),and=V.filter(v=>v.situacao==='andamento');
   const sum=a=>a.reduce((s,v)=>s+(+v.vidas||0),0);
-  const sl=a=>a.filter(v=>v.pagoEm&&v.pagoEm<='2026-12-04').reduce((s,v)=>s+(PT[v.plano]||0),0);
   const vidas=sum(val);
-  $('vidas').textContent=vidas;$('k1').textContent=val.length;$('k2').textContent=sum(and);$('k3').textContent=val.length;$('k4').textContent=sl(val);
+  $('vidas').textContent=vidas;$('k1').textContent=val.length;$('k2').textContent=sum(and);$('k3').textContent=val.length;
   $('fill').style.width=Math.min(100,vidas/META*100)+'%';
   $('trk').setAttribute('aria-label',vidas+' de '+META+' vidas pagas');
   const h=hoje(),dias=Math.round((Date.UTC(2026,11,16)-Date.UTC(+h.slice(0,4),+h.slice(5,7)-1,+h.slice(8,10)))/864e5);
   $('prazo').textContent=h<'2026-11-17'?'Começa em 17/11':dias>1?'Faltam '+dias+' dias (até 16/12)':dias===1?'Último dia amanhã':dias===0?'Hoje é o último dia':'Campanha encerrada';
   const rk=C.map(c=>{const m=V.filter(v=>v.colaboradorId===c.id),p=m.filter(v=>v.situacao==='valida');
-    return{nome:c.nome,vidas:sum(p),ct:p.length,and:sum(m.filter(v=>v.situacao==='andamento')),sl:sl(p)}})
+    return{nome:c.nome,vidas:sum(p),ct:p.length,and:sum(m.filter(v=>v.situacao==='andamento'))}})
     .sort((a,b)=>b.vidas-a.vidas||b.ct-a.ct||b.and-a.and||a.nome.localeCompare(b.nome,'pt-BR'));
   const lider=rk.find(r=>r.vidas>0),falta=Math.max(0,META-vidas);
   $('resumo').textContent=!V.length?'Nenhuma venda lançada ainda. São '+META+' vidas para a meta coletiva.':
@@ -155,10 +152,10 @@ function render(D){
   $('rank').replaceChildren(...rk.map((r,i)=>{
     const n=td('','l'),p=el('span',i+1,'pos'+(i===0&&r.vidas>0?' p1':''));n.append(p,document.createTextNode(r.nome));
     const d=td('');d.append(el('span',r.vidas>=3?'3 vidas ✓':'3 vidas: '+r.vidas+'/3','chip'+(r.vidas>=3?' on':'')),el('span',r.vidas>=5?'5 vidas ✓':'5 vidas: '+r.vidas+'/5','chip'+(r.vidas>=5?' on':'')));
-    return row(n,td(r.vidas),td(r.ct),td(r.and),td(r.sl),d)}));
+    return row(n,td(r.vidas),td(r.ct),td(r.and),d)}));
   const pl=PLANOS.map(p=>{const v=val.filter(x=>x.plano===p);return{p,ct:v.length,vi:sum(v)}}),mx=Math.max(1,...pl.map(x=>x.vi));
   $('plans').replaceChildren(...pl.map(x=>{const d=el('div',null,'plan'),b=document.createElement('div');b.className='bar';const i=document.createElement('i');i.style.width=x.vi/mx*100+'%';b.append(i);
-    d.append(el('b',x.p),el('strong',x.ct+(x.ct===1?' contrato':' contratos')),el('small',x.vi+(x.vi===1?' vida':' vidas')+' · '+PT[x.p]+' pts SL por contrato'),b);return d}));
+    d.append(el('b',x.p),el('strong',x.ct+(x.ct===1?' contrato':' contratos')),el('small',x.vi+(x.vi===1?' vida':' vidas')),b);return d}));
   const nm=new Map(C.map(c=>[c.id,c.nome]));
   const vs=V.slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
   $('vendas').replaceChildren(...(vs.length?vs.map(v=>row(td(fd(v.data)),td(nm.get(v.colaboradorId)||'(removido)','l'),td(v.cliente||'—','l'),td(v.plano),td(v.vidas),td(SIT[v.situacao]||v.situacao),td(fd(v.pagoEm)))):
